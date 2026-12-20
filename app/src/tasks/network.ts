@@ -58,6 +58,28 @@ export type NetworkPlan = {
  *   3. Read rule 2 carefully: "more than" and "null" both matter.
  */
 export function networkPlan(net: Net): NetworkPlan {
-  // ✏️ INSERT YOUR CODE HERE (Task 1)
+ 
+  // Rule 1: Check whether the device is offline
+  if (!net.isConnected || net.type === 'none') {
+    return {
+      photoWidth: 0,
+      pollMs: null
+    };
+  }
+{
+  // Rule 2: Check whether mobile data or a slow connection is used
+  if (net.type === 'cellular' || (net.latencyMs !== null && net.latencyMs > 300)) {
+    return {
+      photoWidth: 300,
+      pollMs: 15000
+    };
+  }
+
+  // Rule 3: Wi-Fi with a normal speed
+  return {
+    photoWidth: 1080,
+    pollMs: 5000
+  };
+}
   throw new Error('TODO Task 1');
 }
