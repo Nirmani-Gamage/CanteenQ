@@ -59,7 +59,7 @@ export type ChatConnection = {
  *   2. Messages arrive through the socket's message handler, as text.
  */
 export function connectChat(url: string, onMessage: (message: ChatMessage) => void): ChatConnection {
-  {
+  
   const socket = new WebSocket(url);
   let closed = false;
 
@@ -81,6 +81,4 @@ export function connectChat(url: string, onMessage: (message: ChatMessage) => vo
       socket.close();
     }
   };
-}
-  throw new Error('TODO Task 5');
 }

@@ -66,7 +66,7 @@ export function networkPlan(net: Net): NetworkPlan {
       pollMs: null
     };
   }
-{
+
   // Rule 2: Check whether mobile data or a slow connection is used
   if (net.type === 'cellular' || (net.latencyMs !== null && net.latencyMs > 300)) {
     return {
@@ -80,6 +80,4 @@ export function networkPlan(net: Net): NetworkPlan {
     photoWidth: 1080,
     pollMs: 5000
   };
-}
-  throw new Error('TODO Task 1');
 }

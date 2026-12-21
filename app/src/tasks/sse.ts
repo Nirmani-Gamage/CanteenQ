@@ -50,7 +50,6 @@
  */
 export function readTimerEvent(block: string): string {
   
-{
   let event = 'message';
   let data = '';
 
@@ -73,5 +72,4 @@ export function readTimerEvent(block: string): string {
   return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
 }
 
-  throw new Error('TODO Task 6');
-}
+

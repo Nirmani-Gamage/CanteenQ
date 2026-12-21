@@ -45,7 +45,7 @@
  *      server, which would make the network look instantly fast (cache busting).
  *   3. Requests sent all at once share the link and slow each other down.
  */
-export async function measureLatency(url: string, runs: number): Promise<number> {
+export async function measureLatency(url: string, runs: number): Promise<number> 
   
  {
   let totalTime = 0;
@@ -63,5 +63,3 @@ export async function measureLatency(url: string, runs: number): Promise<number>
   return Math.round(totalTime / runs);
 }
 
-  throw new Error('TODO Task 2');
-}
